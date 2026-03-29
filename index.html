@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peak Performance Coaching — Tauranga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --dark: #111111;
+    --card: #161616;
+    --border: #222222;
+    --lime: #C8F040;
+    --lime-dark: #A0C030;
+    --white: #F5F5F5;
+    --gray: #888888;
+    --gray-light: #AAAAAA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.3s, padding 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(16px);
+    padding: 16px 64px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--lime); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--lime);
+    color: var(--black) !important;
+    padding: 10px 24px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--lime-dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #0A0A0A 0%, #151515 50%, #0A0A0A 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,240,64,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,240,64,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1400&q=80') center/cover;
+    opacity: 0.18;
+  }
+  .hero-content {
+    position: relative;
+    padding: 0 64px 100px;
+    max-width: 900px;
+  }
+  .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(200,240,64,0.1);
+    border: 1px solid rgba(200,240,64,0.25);
+    color: var(--lime);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: slideIn 0.6s 0.2s forwards;
+  }
+  .hero-label::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--lime);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 10vw, 10rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: slideIn 0.7s 0.35s forwards;
+  }
+  .hero-title .accent { color: var(--lime); }
+  .hero-title .outline {
+    -webkit-text-stroke: 1px rgba(245,245,245,0.3);
+    color: transparent;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--gray-light);
+    max-width: 480px;
+    font-weight: 300;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: slideIn 0.7s 0.5s forwards;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    opacity: 0;
+    animation: slideIn 0.7s 0.65s forwards;
+  }
+  .btn-lime {
+    background: var(--lime);
+    color: var(--black);
+    padding: 16px 36px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-lime:hover { background: var(--lime-dark); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--gray-light);
+    padding: 16px 36px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gray); color: var(--white); }
+
+  .hero-stats {
+    position: absolute;
+    right: 64px;
+    bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    opacity: 0;
+    animation: fadeIn 1s 0.8s forwards;
+  }
+  .hero-stat { text-align: right; }
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--lime);
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+  .hero-stat-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--lime);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex;
+    animation: ticker 18s linear infinite;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    color: var(--black);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .ticker-sep { font-size: 0.6rem; opacity: 0.4; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* SERVICES */
+  .services {
+    padding: 120px 64px;
+    background: var(--dark);
+  }
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--lime);
+  }
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    color: var(--white);
+  }
+  .section-title .accent { color: var(--lime); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--card);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s;
+    cursor: default;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: var(--lime);
+    transition: width 0.4s;
+  }
+  .service-card:hover { border-color: rgba(200,240,64,0.3); }
+  .service-card:hover::after { width: 100%; }
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(200,240,64,0.08);
+    position: absolute;
+    top: 20px; right: 24px;
+    line-height: 1;
+  }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: rgba(200,240,64,0.1);
+    border: 1px solid rgba(200,240,64,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 28px;
+  }
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .service-desc {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--gray);
+    font-weight: 300;
+  }
+  .service-price {
+    margin-top: 28px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lime);
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 120px 64px;
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img {
+    width: 100%;
+    height: 580px;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(20%);
+  }
+  .about-img-border {
+    position: absolute;
+    bottom: -24px; right: -24px;
+    width: 60%;
+    height: 60%;
+    border: 2px solid var(--lime);
+    z-index: -1;
+  }
+  .about-badge {
+    position: absolute;
+    top: 32px; right: -20px;
+    background: var(--lime);
+    color: var(--black);
+    padding: 16px 20px;
+    text-align: center;
+  }
+  .about-badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    line-height: 1;
+    display: block;
+  }
+  .about-badge-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 2px;
+  }
+  .about-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 4vw, 4rem);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+  .about-text h2 .accent { color: var(--lime); }
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--gray-light);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .about-creds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 36px;
+  }
+  .cred-tag {
+    border: 1px solid var(--border);
+    color: var(--gray-light);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+  }
+
+  /* PROCESS */
+  .process {
+    padding: 120px 64px;
+    background: var(--dark);
+  }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+  .process-step {
+    padding: 40px 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .process-step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(200,240,64,0.12);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .process-step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .process-step-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--gray);
+    font-weight: 300;
+  }
+  .process-arrow {
+    position: absolute;
+    right: -1px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--lime);
+    font-size: 1.2rem;
+    z-index: 1;
+  }
+  .process-step:last-child .process-arrow { display: none; }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 120px 64px;
+    background: var(--black);
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+    margin-top: 64px;
+  }
+  .testimonial-main {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 56px 48px;
+    position: relative;
+  }
+  .testimonial-main::before {
+    content: '"';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 12rem;
+    color: rgba(200,240,64,0.06);
+    position: absolute;
+    top: 0; left: 20px;
+    line-height: 1;
+  }
+  .testimonial-text {
+    font-size: 1.3rem;
+    line-height: 1.65;
+    color: var(--white);
+    font-weight: 300;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 16px; }
+  .testimonial-avatar {
+    width: 52px; height: 52px;
+    background: var(--border);
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  .testimonial-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .testimonial-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+  .testimonial-role {
+    font-size: 0.75rem;
+    color: var(--gray);
+    letter-spacing: 0.06em;
+  }
+  .testimonials-side { display: flex; flex-direction: column; gap: 24px; }
+  .testimonial-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    flex: 1;
+    transition: border-color 0.3s;
+  }
+  .testimonial-card:hover { border-color: rgba(200,240,64,0.25); }
+  .testimonial-card-text {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--gray-light);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .stars { color: var(--lime); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 14px; }
+  .tc-name { font-size: 0.8rem; font-weight: 600; color: var(--white); }
+  .tc-role { font-size: 0.72rem; color: var(--gray); }
+
+  /* CTA */
+  .cta {
+    padding: 120px 64px;
+    background: var(--lime);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .cta::before {
+    content: 'START';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28rem;
+    color: rgba(0,0,0,0.04);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .cta h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    color: var(--black);
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .cta p {
+    font-size: 1.05rem;
+    color: rgba(10,10,10,0.65);
+    font-weight: 400;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .btn-dark {
+    background: var(--black);
+    color: var(--lime);
+    padding: 18px 48px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .btn-dark:hover { transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 64px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--lime); }
+  .footer-tagline {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-top: 8px;
+    font-weight: 300;
+  }
+  .footer-links-group { display: flex; gap: 64px; }
+  .footer-col-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 0.88rem;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 300;
+  }
+  .footer-links a:hover { color: var(--lime); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy { font-size: 0.78rem; color: rgba(136,136,136,0.5); }
+  .footer-copy a { color: var(--gray); text-decoration: none; }
+  .footer-copy a:hover { color: var(--lime); }
+
+  /* ANIMATIONS */
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .hero-content { padding: 0 24px 80px; }
+    .hero-stats { display: none; }
+    .services, .about, .process, .testimonials, .cta, footer { padding: 80px 24px; }
+    .services-grid, .process-grid { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-top { flex-direction: column; gap: 40px; }
+    .footer-links-group { flex-wrap: wrap; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">Peak<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Programs</a></li>
+    <li><a href="#about">Coach</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Results</a></li>
+    <li><a href="#start" class="nav-cta">Start Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <div class="hero-label">Tauranga · Bay of Plenty</div>
+    <h1 class="hero-title">
+      PUSH<br>
+      YOUR<br>
+      <span class="accent">LIMIT</span><span class="outline">S.</span>
+    </h1>
+    <p class="hero-sub">Performance coaching for athletes and high-achievers who refuse to be average. Online & in-person, Tauranga.</p>
+    <div class="hero-ctas">
+      <a href="#start" class="btn-lime">Book a Free Call</a>
+      <a href="#services" class="btn-outline">See Programs</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">200+</div>
+      <div class="hero-stat-label">Athletes Coached</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">8YRS</div>
+      <div class="hero-stat-label">Experience</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">97%</div>
+      <div class="hero-stat-label">Client Retention</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-item">Strength Training <span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">Endurance Coaching <span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">Nutrition Planning <span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">Mental Performance <span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">Online Programs <span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">1-on-1 Training <span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">Tauranga NZ <span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">Strength Training <span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">Endurance Coaching <span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">Nutrition Planning <span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">Mental Performance <span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">Online Programs <span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">1-on-1 Training <span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">Tauranga NZ <span class="ticker-sep">◆</span></div>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-eyebrow">What I offer</div>
+      <h2 class="section-title">TRAINING<br><span class="accent">PROGRAMS</span></h2>
+    </div>
+    <a href="#start" class="btn-outline">All Programs →</a>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">⚡</div>
+      <div class="service-name">1-on-1 Coaching</div>
+      <div class="service-desc">Fully personalised training and nutrition plan. Weekly check-ins, form analysis, and constant programme adjustments based on your progress.</div>
+      <div class="service-price">From $299 / month</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">🎯</div>
+      <div class="service-name">Online Program</div>
+      <div class="service-desc">A structured 12-week programme delivered digitally. Perfect for self-motivated athletes who want expert programming without live coaching.</div>
+      <div class="service-price">$149 one-time</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">🏆</div>
+      <div class="service-name">Elite Package</div>
+      <div class="service-desc">The full stack — daily coaching access, in-person sessions (Tauranga), race/comp prep, nutrition tracking, and mindset work.</div>
+      <div class="service-price">From $599 / month</div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-img-wrap reveal">
+    <img class="about-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80" alt="Coach" />
+    <div class="about-img-border"></div>
+    <div class="about-badge">
+      <span class="about-badge-num">8+</span>
+      <span class="about-badge-label">Years Coaching</span>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <div class="section-eyebrow">The Coach</div>
+    <h2>JAMES<br><span class="accent">HENDERSON</span></h2>
+    <p>Former competitive triathlete turned full-time performance coach. I've worked with everyone from complete beginners to national-level competitors — and I know exactly what it takes to unlock the next level.</p>
+    <p>My approach is simple: data-driven programming, honest feedback, and a refusal to let you settle for less than your best. Based in Tauranga, coaching worldwide online.</p>
+    <div class="about-creds">
+      <span class="cred-tag">NZIHF Certified</span>
+      <span class="cred-tag">Strength & Conditioning</span>
+      <span class="cred-tag">Sports Nutrition</span>
+      <span class="cred-tag">Triathlon Coach L2</span>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="reveal">
+    <div class="section-eyebrow">How it works</div>
+    <h2 class="section-title">THE<br><span class="accent">PROCESS</span></h2>
+  </div>
+  <div class="process-grid reveal">
+    <div class="process-step">
+      <div class="process-step-num">01</div>
+      <div class="process-step-title">Free Consult</div>
+      <div class="process-step-desc">30-minute call to understand your goals, current fitness level, and lifestyle. No commitment required.</div>
+      <div class="process-arrow">→</div>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">02</div>
+      <div class="process-step-title">Assessment</div>
+      <div class="process-step-desc">Detailed fitness assessment and baseline testing. We identify your strengths, weaknesses, and biggest opportunities.</div>
+      <div class="process-arrow">→</div>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">03</div>
+      <div class="process-step-title">Custom Plan</div>
+      <div class="process-step-desc">Your fully personalised programme is built within 48 hours. Training, nutrition, and recovery — all mapped out.</div>
+      <div class="process-arrow">→</div>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">04</div>
+      <div class="process-step-title">Execute & Evolve</div>
+      <div class="process-step-desc">We train, track, and adjust continuously. Every week is better than the last.</div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="reviews">
+  <div class="reveal">
+    <div class="section-eyebrow">Client Results</div>
+    <h2 class="section-title">WHAT THEY<br><span class="accent">SAY</span></h2>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testimonial-main">
+      <p class="testimonial-text">"In 6 months with James I dropped 14kg, hit a sub-20 minute 5K, and completely changed my relationship with training. This isn't just a coach — it's a full mindset shift. Best investment I've ever made in myself."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">
+          <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=200&q=80" alt="Client" />
+        </div>
+        <div>
+          <div class="testimonial-name">Marcus T.</div>
+          <div class="testimonial-role">Online Coaching Client · Tauranga</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonials-side">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-card-text">"Finished my first Half Ironman after 12 weeks with James. His programming is next level — I felt prepared for every single kilometre."</p>
+        <div class="tc-name">Rachel K.</div>
+        <div class="tc-role">Elite Package · Mount Maunganui</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-card-text">"The online program is seriously underpriced for what you get. I've used 4 different coaches over the years — James is in a different league."</p>
+        <div class="tc-name">Ben L.</div>
+        <div class="tc-role">Online Program · Auckland</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="start">
+  <h2>READY TO<br>START?</h2>
+  <p>Book a free 30-minute consultation. No pressure, no BS — just clarity on your next step.</p>
+  <a href="tel:+6421234567" class="btn-dark">Book Free Consult</a>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Peak<span>.</span></div>
+      <div class="footer-tagline">Performance Coaching · Tauranga, NZ</div>
+    </div>
+    <div class="footer-links-group">
+      <div>
+        <div class="footer-col-title">Programs</div>
+        <ul class="footer-links">
+          <li><a href="#">1-on-1 Coaching</a></li>
+          <li><a href="#">Online Program</a></li>
+          <li><a href="#">Elite Package</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Info</div>
+        <ul class="footer-links">
+          <li><a href="#">About James</a></li>
+          <li><a href="#">Results</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Peak Performance Coaching · Tauranga</div>
+    <div class="footer-copy">Website by <a href="https://novowebpages.com">Novo</a></div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
